@@ -1,0 +1,23 @@
+{
+  "model": "deepseek-flash",
+  "messages": [
+    {"role": "system", "content": "你是助手。需要数据时必须调用工具，不得凭记忆回答。"},
+    {"role": "user", "content": "材料 94 有哪些知识点？"}
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "getKnowledgeGraph",
+        "description": "查询指定材料已构建的知识图谱节点列表。回答任何与材料知识点相关的问题前必须调用。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "materialId": {"type": "integer", "description": "材料 ID"}
+          },
+          "required": ["materialId"]
+        }
+      }
+    }
+  ]
+}
