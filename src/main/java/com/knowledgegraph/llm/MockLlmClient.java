@@ -20,6 +20,18 @@ public class MockLlmClient implements LlmClient {
     /** M3 知识图谱分析用的固定返回 */
     @Override
     public String chat(String systemPrompt, String userPrompt) {
+        if (systemPrompt != null && systemPrompt.contains("批改")) {
+            return """
+                {
+                  "score": 8,
+                  "is_correct": true,
+                  "feedback": "回答基本正确，要点覆盖较完整。",
+                  "detailed_feedback": "答出了主要概念，但漏掉了适用场景的说明。",
+                  "key_points": ["主要概念", "基本用法"],
+                  "suggestions": ["补充适用场景与边界条件"]
+                }
+                """;
+        }
         return """
                 {
                   "knowledge_points": [
