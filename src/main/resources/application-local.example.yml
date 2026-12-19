@@ -1,0 +1,16 @@
+# 本地配置模板：复制本文件为 application-local.yml 后填入真实值。
+# application-local.yml 已被 .gitignore 排除，不会提交到仓库。
+spring:
+  datasource:
+    username: root
+    password: your_mysql_password
+
+jwt:
+  secret: please_change_to_a_random_secret_at_least_32_bytes_long
+
+llm:
+  # mock = 固定返回（无需 Key）；deepseek = 真实调用（需填 api-key）
+  provider: deepseek
+  base-url: https://api.deepseek.com
+  api-key: your_api_key
+  model: deepseek-flash
